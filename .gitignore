@@ -1,0 +1,47 @@
+# Gibraltar-Flow analysis output directories
+flowguard_analysis/
+gibraltar-flow_analysis/
+*/gibraltar-flow_analysis/
+
+# Documentation and helper files
+claude_helper.txt
+CLAUDE.md
+next_steps.md
+
+# Tree-sitter grammar directories (can be regenerated via install.sh)
+tree-sitter-*/
+
+# Temporary files
+*.tmp
+*.log
+*.swp
+*~
+.DS_Store
+
+# Backup files
+*.bak
+*.backup
+
+# IDE specific files
+.vscode/
+.idea/
+*.sublime-*
+
+# Node modules (if any)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Python cache (if any)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# TaskGuard
+.taskguard/state/

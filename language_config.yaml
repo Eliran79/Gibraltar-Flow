@@ -1,0 +1,417 @@
+# Gibraltar Multi-Language Code Structure Analyzer Configuration
+# Defines tree-sitter grammar mappings and analysis patterns for supported languages
+
+version: "1.0"
+analyzer_name: "Gibraltar Gibraltar-Flow Multi-Language Analyzer"
+
+# Base configuration
+base_config:
+  tree_sitter_base_dir: "/data/git"
+  output_dir: "gibraltar-flow_analysis"  # Created relative to analyzed file location
+  auto_detect_language: true
+  max_parse_tree_lines: 100000
+
+# Language definitions
+languages:
+  # Systems Programming
+  rust:
+    grammar: "tree-sitter-rust"
+    extensions: ["rs"]
+    key_constructs:
+      - "function_item"
+      - "struct_item"
+      - "impl_item"
+      - "trait_item"
+      - "enum_item"
+    patterns:
+      functions: "fn\\s+\\w+"
+      structs: "struct\\s+\\w+"
+      traits: "trait\\s+\\w+"
+
+  c:
+    grammar: "tree-sitter-c"
+    extensions: ["c", "h"]
+    key_constructs:
+      - "function_definition"
+      - "struct_specifier"
+      - "typedef_name"
+    patterns:
+      functions: "\\w+\\s*\\([^)]*\\)\\s*\\{"
+      structs: "struct\\s+\\w+"
+
+  cpp:
+    grammar: "tree-sitter-cpp"
+    extensions: ["cpp", "cxx", "cc", "c++", "hpp", "hxx"]
+    key_constructs:
+      - "function_definition"
+      - "class_specifier"
+      - "namespace_definition"
+      - "template_declaration"
+    patterns:
+      functions: "\\w+\\s*\\([^)]*\\)\\s*\\{"
+      classes: "class\\s+\\w+"
+      namespaces: "namespace\\s+\\w+"
+
+  zig:
+    grammar: "tree-sitter-zig"
+    extensions: ["zig"]
+    key_constructs:
+      - "function_declaration"
+      - "struct_declaration"
+      - "enum_declaration"
+
+  # Editor & Tools
+  vim:
+    grammar: "tree-sitter-vim"
+    extensions: ["vim", "vimrc"]
+    key_constructs:
+      - "function"
+      - "command"
+      - "autocmd"
+      - "variable_declaration"
+    patterns:
+      functions: "function!?\\s+\\w+"
+      commands: "command!?\\s+\\w+"
+
+  vimdoc:
+    grammar: "tree-sitter-vimdoc"
+    extensions: ["txt"]
+    special_files: ["*.txt"]
+    key_constructs:
+      - "heading"
+      - "tag"
+      - "link"
+      - "code_block"
+
+  query:
+    grammar: "tree-sitter-query"
+    extensions: ["scm"]
+    key_constructs:
+      - "query"
+      - "predicate"
+      - "pattern"
+      - "capture"
+
+  # High-level Programming
+  python:
+    grammar: "tree-sitter-python"
+    extensions: ["py", "pyw"]
+    key_constructs:
+      - "function_definition"
+      - "class_definition"
+      - "import_statement"
+      - "decorated_definition"
+    patterns:
+      functions: "def\\s+\\w+"
+      classes: "class\\s+\\w+"
+      decorators: "@\\w+"
+
+  javascript:
+    grammar: "tree-sitter-javascript"
+    extensions: ["js", "mjs", "jsx"]
+    key_constructs:
+      - "function_declaration"
+      - "function_expression"
+      - "arrow_function"
+      - "class_declaration"
+      - "method_definition"
+    patterns:
+      functions: "(function\\s+\\w+|\\w+\\s*=>|\\w+\\s*\\()"
+      classes: "class\\s+\\w+"
+
+  typescript:
+    grammar: "tree-sitter-typescript"
+    extensions: ["ts", "tsx"]
+    key_constructs:
+      - "function_declaration"
+      - "class_declaration"
+      - "interface_declaration"
+      - "type_alias"
+      - "method_signature"
+    patterns:
+      interfaces: "interface\\s+\\w+"
+      types: "type\\s+\\w+"
+
+  java:
+    grammar: "tree-sitter-java"
+    extensions: ["java"]
+    key_constructs:
+      - "method_declaration"
+      - "class_declaration"
+      - "interface_declaration"
+      - "annotation"
+    patterns:
+      classes: "class\\s+\\w+"
+      interfaces: "interface\\s+\\w+"
+      annotations: "@\\w+"
+
+  csharp:
+    grammar: "tree-sitter-c-sharp"
+    extensions: ["cs"]
+    key_constructs:
+      - "method_declaration"
+      - "class_declaration"
+      - "interface_declaration"
+      - "namespace_declaration"
+    patterns:
+      classes: "class\\s+\\w+"
+      namespaces: "namespace\\s+\\w+"
+
+  go:
+    grammar: "tree-sitter-go"
+    extensions: ["go"]
+    key_constructs:
+      - "function_declaration"
+      - "method_declaration"
+      - "type_declaration"
+      - "struct_type"
+    patterns:
+      functions: "func\\s+\\w+"
+      structs: "type\\s+\\w+\\s+struct"
+
+  # Functional Programming
+  haskell:
+    grammar: "tree-sitter-haskell"
+    extensions: ["hs", "lhs"]
+    key_constructs:
+      - "function_declaration"
+      - "type_signature"
+      - "data_declaration"
+      - "class_declaration"
+
+  elixir:
+    grammar: "tree-sitter-elixir"
+    extensions: ["ex", "exs"]
+    key_constructs:
+      - "call"
+      - "function_definition"
+      - "module"
+      - "defmodule"
+
+  scala:
+    grammar: "tree-sitter-scala"
+    extensions: ["scala"]
+    key_constructs:
+      - "function_definition"
+      - "class_definition"
+      - "object_definition"
+      - "trait_definition"
+
+  # Web Technologies
+  html:
+    grammar: "tree-sitter-html"
+    extensions: ["html", "htm"]
+    key_constructs:
+      - "element"
+      - "script_element"
+      - "style_element"
+      - "attribute"
+
+  css:
+    grammar: "tree-sitter-css"
+    extensions: ["css"]
+    key_constructs:
+      - "rule_set"
+      - "at_rule"
+      - "selector"
+      - "property"
+
+  scss:
+    grammar: "tree-sitter-scss"
+    extensions: ["scss"]
+    key_constructs:
+      - "rule_set"
+      - "mixin_statement"
+      - "include_statement"
+      - "variable_declaration"
+
+  # Mobile Development
+  swift:
+    grammar: "tree-sitter-swift"
+    extensions: ["swift"]
+    key_constructs:
+      - "function_declaration"
+      - "class_declaration"
+      - "struct_declaration"
+      - "protocol_declaration"
+
+  kotlin:
+    grammar: "tree-sitter-kotlin"
+    extensions: ["kt", "kts"]
+    key_constructs:
+      - "function_declaration"
+      - "class_declaration"
+      - "interface_declaration"
+      - "object_declaration"
+
+  dart:
+    grammar: "tree-sitter-dart"
+    extensions: ["dart"]
+    key_constructs:
+      - "function_signature"
+      - "class_definition"
+      - "method_signature"
+      - "field_declaration"
+
+  # Scripting Languages
+  bash:
+    grammar: "tree-sitter-bash"
+    extensions: ["sh", "bash"]
+    key_constructs:
+      - "function_definition"
+      - "for_statement"
+      - "while_statement"
+      - "if_statement"
+
+  powershell:
+    grammar: "tree-sitter-powershell"
+    extensions: ["ps1", "psm1"]
+    key_constructs:
+      - "function_statement"
+      - "cmdlet_statement"
+      - "if_statement"
+
+  lua:
+    grammar: "tree-sitter-lua"
+    extensions: ["lua"]
+    key_constructs:
+      - "function_declaration"
+      - "local_function"
+      - "function_call"
+
+  perl:
+    grammar: "tree-sitter-perl"
+    extensions: ["pl", "pm"]
+    key_constructs:
+      - "subroutine_declaration"
+      - "package_statement"
+
+  # Data & Configuration
+  json:
+    grammar: "tree-sitter-json"
+    extensions: ["json"]
+    key_constructs:
+      - "object"
+      - "array"
+      - "pair"
+
+  yaml:
+    grammar: "tree-sitter-yaml"
+    extensions: ["yml", "yaml"]
+    key_constructs:
+      - "block_mapping"
+      - "block_sequence"
+      - "flow_mapping"
+
+  toml:
+    grammar: "tree-sitter-toml"
+    extensions: ["toml"]
+    key_constructs:
+      - "table"
+      - "array"
+      - "pair"
+
+  xml:
+    grammar: "tree-sitter-xml"
+    extensions: ["xml", "xsd", "xsl"]
+    key_constructs:
+      - "element"
+      - "attribute"
+
+  # Database & Query Languages
+  sql:
+    grammar: "tree-sitter-sql"
+    extensions: ["sql"]
+    key_constructs:
+      - "create_table_statement"
+      - "select_statement"
+      - "insert_statement"
+      - "function_definition"
+
+  # DevOps & Infrastructure
+  dockerfile:
+    grammar: "tree-sitter-dockerfile"
+    extensions: ["dockerfile"]
+    special_files: ["Dockerfile", "dockerfile"]
+    key_constructs:
+      - "from_instruction"
+      - "run_instruction"
+      - "copy_instruction"
+      - "env_instruction"
+
+  # Documentation
+  markdown:
+    grammar: "tree-sitter-markdown"
+    extensions: ["md", "markdown"]
+    key_constructs:
+      - "atx_heading"
+      - "setext_heading"
+      - "code_block"
+      - "link"
+
+# Analysis patterns
+analysis_patterns:
+  complexity_indicators:
+    - "_expression"
+    - "_statement"
+    - "comment"
+    - "import"
+    - "include"
+
+  control_flow:
+    - "if_statement"
+    - "if_expression"
+    - "for_statement"
+    - "for_expression"
+    - "while_statement"
+    - "while_expression"
+    - "switch_statement"
+    - "match_expression"
+    - "try_statement"
+    - "catch_clause"
+
+  error_handling:
+    - "try_statement"
+    - "catch_clause"
+    - "throw_statement"
+    - "error_type"
+    - "result_type"
+
+# Output configuration
+output:
+  formats:
+    - "txt"
+    - "json"
+  sections:
+    - "parse_tree"
+    - "language_constructs"
+    - "control_flow"
+    - "complexity_metrics"
+    - "summary"
+
+# Installation hints
+installation:
+  tree_sitter_cli: "npm install -g tree-sitter-cli"
+
+  # Arch Linux (pacman) - Available packages
+  arch_linux_packages:
+    - "pacman -S tree-sitter"
+    - "pacman -S tree-sitter-c"
+    - "pacman -S tree-sitter-javascript"
+    - "pacman -S tree-sitter-markdown"
+    - "pacman -S tree-sitter-query"
+    - "pacman -S tree-sitter-rust"
+    - "pacman -S tree-sitter-vim"
+    - "pacman -S tree-sitter-bash"
+    - "pacman -S tree-sitter-cli"
+    - "pacman -S tree-sitter-lua"
+    - "pacman -S tree-sitter-python"
+    - "pacman -S tree-sitter-vimdoc"
+
+  # Manual installation (git clone)
+  common_grammars:
+    - "git clone https://github.com/tree-sitter/tree-sitter-rust"
+    - "git clone https://github.com/tree-sitter/tree-sitter-python"
+    - "git clone https://github.com/tree-sitter/tree-sitter-javascript"
+    - "git clone https://github.com/tree-sitter/tree-sitter-typescript"
+    - "git clone https://github.com/tree-sitter/tree-sitter-go"
